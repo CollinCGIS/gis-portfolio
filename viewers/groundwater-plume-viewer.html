@@ -833,6 +833,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .pop dl.kv dd{margin:0;font-variant-numeric:tabular-nums}
 .pop .flag{display:inline-block;margin-top:7px;padding:2px 7px;border-radius:99px;font:500 .7rem var(--font-mono)}
 
+/* framed inside another page (?embed=1): the host page carries the title and the
+   findings, so the viewer shows only the map and its controls */
+body.embed .top,body.embed .strip{display:none}
+
+/* boring log inside a popup: a depth column against the soil unit */
+.pop .logwrap{margin-top:8px;padding-top:7px;border-top:1px solid var(--line)}
+.pop table.log th{text-transform:none;letter-spacing:0;white-space:nowrap;font-size:.7rem;font-variant-numeric:tabular-nums}
+.pop table.log td{font-size:.8rem}
+
 </style>
 <header class="top">
   <div class="in">
@@ -1058,6 +1067,11 @@ window.SITE_MAP = {
 'use strict';
 var CFG = window.SITE_MAP, D = window.MAP_DATA;
 var $ = function(id){ return document.getElementById(id); };
+
+/* ?embed=1 drops the page header and the findings strip, for when this viewer is
+   framed inside a page that already carries that text. Set before the map is
+   created so Leaflet sizes the container once, against the final layout. */
+if(/[?&]embed=1(&|$)/.test(location.search)) document.body.classList.add('embed');
 function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function cv(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
 window.MAPUTIL = { esc: esc, cv: cv };
@@ -1130,15 +1144,31 @@ function buildAll(){
 buildAll();
 
 /* ---------- variants (e.g. switching contaminant) ---------- */
-var current = CFG.variants ? CFG.variants.options[0].id : null;
+var current = CFG.variants ? (CFG.variants.initial || CFG.variants.options[0].id) : null;
+/* Everything Leaflet draws shares one SVG group, so a path's z-order is just the
+   order it was added in. The variant group is created early but filled later, so
+   without this its bands would land on top of the markers that were meant to sit
+   above them. variantsAfter names the layer the bands belong over; every layer
+   listed after it is lifted back. */
+function raiseAbove(){
+  if(!CFG.variantsAfter) return;
+  var seen = false;
+  CFG.layers.forEach(function(def){
+    if(seen && groups[def.id] && groups[def.id].bringToFront) groups[def.id].bringToFront();
+    if(def.id === CFG.variantsAfter) seen = true;
+  });
+}
+
 function drawVariant(){
   variantGroup.clearLayers();
-  if(!CFG.variants || current === 'none') return;
-  CFG.variants.layers.forEach(function(def){
-    var key = def.data(current);
-    var data = D[key];
-    if(data) build(def, data).addTo(variantGroup);
-  });
+  if(CFG.variants && current !== 'none'){
+    CFG.variants.layers.forEach(function(def){
+      var key = def.data(current);
+      var data = D[key];
+      if(data) build(def, data).addTo(variantGroup);
+    });
+  }
+  raiseAbove();
 }
 
 /* ---------- controls ---------- */

@@ -24,7 +24,7 @@ window.PROJECTS_BUILT = [
  approach:['Import borehole data, build layer intervals as 3D lines and SPT tests as 3D points for the QGIS 3D view or ArcGIS Pro scenes.','Build a layer-cake subsurface model and cut cross-sections along any lines.','Contour top-of-unit, depth, thickness and groundwater surfaces.','Screen SPT liquefaction: factor of safety per test, then LPI and reconsolidation settlement per boring.'],
  deliverables:['One-page boring logs as PDF','Cross-sections along arbitrary alignments','Top-of-rock, thickness and groundwater contour maps','LPI and settlement by boring','Self-contained HTML data report'],
  caveat:'The demo site and all borehole data are synthetic. The liquefaction screening is a screening-level LPI calculation at an assumed PGA and magnitude, not a site-response analysis, and would not substitute for one.',
- links:[],
+ links:[['Interactive borehole and liquefaction viewer','viewers/borehole-hub-viewer.html']],
  maps:[
   {src:'maps/borehole-hub/figure_1.png', alt:'Boring location plan', caption:'Figure 1 — boring location plan.'},
   {src:'maps/borehole-hub/figure_2.png', alt:'Subsurface cross-section', caption:'Figure 2 — cross-section. Fill over loose alluvial sand thickening toward the bulkhead, with a soft estuarine clay lens logged in 5 of 12 borings.'},

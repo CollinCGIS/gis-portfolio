@@ -1,14 +1,18 @@
-/* Live web maps hosted on GIS Cloud.
+/* The live web maps, served from this repository.
 
-   Each entry is one published map. `id` is the GIS Cloud map id; `project` ties
-   it to the matching entry in projects-built.js so the project page can show it
-   too. The embed URL is GIS Cloud's own iframe renderer, documented at
-   manual.giscloud.com, and it only returns a map once the map has been shared
-   publicly from the Map Editor. Until then the frame stays blank and the direct
-   link below it is the way in. */
+   Each entry is one viewer in viewers/. They are self-contained Leaflet pages:
+   Leaflet, the stylesheet, the config and the GeoJSON are all inlined into one
+   file, so a viewer has no build step, no API key, no account and no monthly
+   bill. The only thing it fetches is OpenStreetMap tiles, and it says so on the
+   page if those are blocked.
+
+   `project` ties the map to the matching entry in projects-built.js so the
+   project page can show the same viewer under its write-up.
+
+   To rebuild a viewer after editing it in QGIS, see WORKFLOW.md. */
 window.MAPS_DATA = [
   {
-    id: '3400933',
+    viewer: 'viewers/pipeline-class-hca-viewer.html',
     project: 'pipeline-class-hca',
     title: 'Pipeline class location and HCA screening',
     subtitle: 'Ridgeline Lateral 300',
@@ -17,26 +21,27 @@ window.MAPS_DATA = [
     blurb: 'A 9.2-mile gas transmission line screened against 49 CFR 192. Class locations are ' +
            'coloured 1 to 4 by the sliding-mile dwelling-unit count; high consequence areas follow ' +
            'Method 1 of 192.903. Click a class segment and it tells you which rule produced it.',
-    layers: ['Class locations 1 to 4', 'High consequence areas', 'Potential impact zone',
-             'Pipeline centreline', 'Identified sites, counted and excluded', 'Towns and subdivisions'],
+    layers: ['Class locations 1 to 4', 'High consequence areas', 'Pipeline centreline',
+             'Buildings counted and excluded', 'Identified sites', 'Towns, parks, roads and creeks'],
     reads: 'Click a class or HCA segment for the determination behind it.'
   },
   {
-    id: '3400932',
+    viewer: 'viewers/groundwater-plume-viewer.html',
     project: 'groundwater-report-builder',
     title: 'Groundwater plume and trend screening',
     subtitle: 'Former Building C dry cleaner',
     place: 'near Milton, Pennsylvania',
     crs: 'NAD83 / Pennsylvania North (ftUS), EPSG:2271',
-    blurb: 'An October 2026 monitoring event for a chlorinated solvent release. PCE is contoured at ' +
-           'one and ten times its MCL, the water table is mapped at half-foot intervals, and all ' +
-           'fifteen wells are symbolised by which federal limits they exceed.',
-    layers: ['PCE plume at 1x and 10x the MCL', 'Vinyl chloride plume', 'Water table contours',
-             'Flow direction', 'Monitoring wells by exceedance', 'Site features and ISCO area'],
-    reads: 'Click a well for its full analyte table against the MCLs.'
+    blurb: 'An October 2026 monitoring event for a chlorinated solvent release. Each contaminant is ' +
+           'contoured at one and ten times its MCL, the water table is mapped at half-foot intervals, ' +
+           'and all fifteen wells are symbolised by which federal limits they exceed.',
+    layers: ['Plumes for PCE, TCE, cis-1,2-DCE and VC', 'Vinyl chloride in 2019 for comparison',
+             'Water table contours', 'Flow direction', 'Monitoring wells by exceedance',
+             'Site features and ISCO area'],
+    reads: 'Switch contaminant in the rail, then click a well for its analyte table and VC trend.'
   },
   {
-    id: '3400802',
+    viewer: 'viewers/culvert-capacity-viewer.html',
     project: 'culvert-inlet-screener',
     title: 'Culvert and inlet capacity screening',
     subtitle: 'Mill Run drainage study',
@@ -50,26 +55,24 @@ window.MAPS_DATA = [
     reads: 'Click a culvert for design flow, headwater and capacity; an inlet for spread and bypass.'
   },
   {
-    id: '3400825',
+    viewer: 'viewers/borehole-hub-viewer.html',
     project: 'borehole-hub',
     title: 'Geotechnical boring program',
     subtitle: 'Harbor Point Terminal',
     place: 'Havre de Grace waterfront, Maryland',
     crs: 'NAD83 / Maryland (ftUS), EPSG:2248',
-    blurb: 'Twelve boring logs behind a proposed warehouse. Depth to bedrock is interpolated into a ' +
-           'seven-step surface with contours, and each boring is coloured by its liquefaction ' +
+    blurb: 'Twelve boring logs behind a proposed warehouse. Four surfaces are interpolated from the ' +
+           'logs and switched from the rail — top of rock, depth to water, and the thickness of the ' +
+           'alluvial sand and the estuarine clay — and each boring is coloured by its liquefaction ' +
            'potential index.',
-    layers: ['Depth to bedrock', 'Top of rock contours', 'Liquefaction potential zones',
-             'Borings by LPI class', 'Cross-section lines', 'Site features'],
-    reads: 'Click a boring for depth, groundwater, rock, blow counts and settlement.'
+    layers: ['Top of bedrock', 'Depth to water', 'Alluvial sand and estuarine clay thickness',
+             'Liquefaction potential zones', 'Borings by LPI class', 'Cross-section lines'],
+    reads: 'Click a boring for its full log, liquefaction index and SPT summary.'
   }
 ];
 
-/* GIS Cloud's iframe renderer. Options are the ones its own Embed tab offers. */
-window.MAPS_EMBED = function(id){
-  return 'https://editor.giscloud.com/rest/1/maps/' + id +
-         '/render.iframe?toolbar=1&popups=1&layerlist=1';
-};
-window.MAPS_DIRECT = function(id){
-  return 'https://editor.giscloud.com/map/' + id;
-};
+/* Both point at the same file. The framed copy asks the viewer to drop its own
+   header and findings strip, because this page already states both; opened on
+   its own it keeps them. */
+window.MAPS_EMBED = function(m){ return m.viewer + '?embed=1'; };
+window.MAPS_DIRECT = function(m){ return m.viewer; };

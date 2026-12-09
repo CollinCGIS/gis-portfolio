@@ -17,12 +17,11 @@ deploy step to trigger — pushing *is* deploying.
 | --- | --- | --- |
 | Project text, titles, methods, caveats | `src/parts/projects-built.js`, `src/parts/projects.js` | yes |
 | Your name, email, location | `src/parts/site-data.js` | yes |
-| Which GIS Cloud maps appear, and their blurbs | `src/parts/maps-data.js` | yes |
+| Which maps appear on the Live maps page, and their blurbs | `src/parts/maps-data.js` | yes |
 | Colours, type, spacing, layout | `src/parts/*.css` | yes |
 | Page structure and wording outside the project data | `src/parts/*-body.html` | yes |
 | A figure on a project page | the PNG in `maps/<project>/` | no |
-| An interactive viewer | the HTML in `viewers/` | no |
-| A GIS Cloud map's styling or data | nothing here — change it in GIS Cloud | no |
+| An interactive map: its styling, data or layers | the HTML in `viewers/` | no |
 
 "Rebuild" means `python src/build.py`. It reads `src/parts/` and writes
 `index.html` and `practice.html` at the repository root. Those two files are
@@ -94,64 +93,71 @@ small and quick to clone.
 
 ---
 
-## Changing an interactive viewer
+## Changing an interactive map
 
-Each file in `viewers/` is one self-contained page: Leaflet, the stylesheet, the
-data and the map configuration, all inlined. Nothing is fetched except the
-basemap tiles.
+The four maps on the **Live maps** page are the four files in `viewers/`. There
+is no map server anywhere: each file is one self-contained page with Leaflet,
+the stylesheet, the data and the map configuration all inlined. Nothing is
+fetched except the OpenStreetMap basemap tiles. Change the file, push, done —
+the Live maps page and the project pages both frame the same file.
 
-**To restyle one by hand**, open the file and edit the `SITE_MAP` object near the
-bottom — it holds the layer list, the colours, the legend rows and the stats
-strip. The colours are CSS custom properties defined at the top of the file, so
-changing `--class1` there changes it in the legend and on the map together.
+The page frames each viewer with `?embed=1`, which hides its header and findings
+strip because the surrounding page already carries both. Opened on its own the
+viewer shows everything.
 
-**To regenerate one from QGIS instead**, use the
-[qgis2web](https://plugins.qgis.org/plugins/qgis2web/) plugin: style the layers
-in QGIS, then **Web → qgis2web → Create web map**, choose Leaflet, and export.
-It produces a folder rather than a single file, so put the whole folder in
-`viewers/` and point the link at its `index.html`. You lose the shared look of
-the current viewers and gain whatever you built in QGIS — a reasonable trade if
-your QGIS styling has moved well past what these were built with.
+### To restyle one by hand
 
-The links to the viewers live in each project's `links:` array in
-`src/parts/projects-built.js`:
+Open the file and edit the `SITE_MAP` object near the bottom. It holds the layer
+list, the styling function for each layer, the popup markup, the legend rows and
+the four findings in the strip. Colours are CSS custom properties defined at the
+top of the same file, so changing `--class1` there changes it in the legend and
+on the map together.
+
+### To rebuild one from QGIS instead
+
+This is the route to take when you have styled a project properly in QGIS and
+want that styling on the web rather than hand-editing JavaScript.
+
+1. Install [qgis2web](https://plugins.qgis.org/plugins/qgis2web/) from
+   **Plugins → Manage and Install Plugins**.
+2. Style the layers in QGIS exactly as you want them on the web. Set each
+   layer's name as you want it read, since qgis2web uses it in the layer list.
+3. Under each layer's **Properties → Display**, set the HTML map tip — that
+   becomes the popup. Under **Fields**, hide the columns you do not want shown.
+4. **Web → qgis2web → Create web map**. Choose **Leaflet**. On the right, pick a
+   basemap, tick *Add layers list*, *Add scale bar* and *Add measure tool* as you
+   like, set **Extent** to *Fit to layers extent*, and set **Minify GeoJSON** on
+   to keep the files small.
+5. **Export**. It writes a *folder*, not a single file.
+6. Copy that whole folder into `viewers/`, for example
+   `viewers/culvert-qgis/`, and point the entry in `src/parts/maps-data.js` at
+   `viewers/culvert-qgis/index.html`. Rebuild and push.
+
+Two things to know before you commit to it. A qgis2web export does not honour
+`?embed=1`, so either drop that from `MAPS_EMBED` in `src/parts/maps-data.js` or
+leave the hand-built viewers on the Live maps page and link the qgis2web ones
+from the project pages. And the export carries QGIS's look, not this site's, so
+a mix of both will not match — worth doing all four at once if you do any.
+
+### Where the links live
+
+Each project's `links:` array in `src/parts/projects-built.js`:
 
 ```js
 links:[['Interactive capacity viewer','viewers/culvert-capacity-viewer.html']],
 ```
 
----
-
-## Changing a GIS Cloud map
-
-Nothing in this repository changes. The **Live maps** page frames the maps live
-from GIS Cloud, so whatever you do there appears on the site as soon as you
-reload.
-
-**From the Map Editor**, open the map and restyle layers directly — symbology,
-labels, which layers are on by default, the legend text.
-
-**From QGIS**, install the
-[GIS Cloud Publisher](https://plugins.qgis.org/plugins/gis_cloud_publisher/)
-plugin. It publishes a QGIS project to GIS Cloud with the symbology carried
-across, and it can update an already-published map, or just specific layers,
-as the project changes. Save the QGIS project locally first — the plugin needs
-it saved to be able to update the map later.
-
-Remember that a map must have **Publicly available** ticked, in **Map → Share or
-Publish → General**, before it will render in a frame. A map that is private
-shows an empty frame on the site.
-
-To add, remove or reorder the maps on the Live maps page, edit
-`src/parts/maps-data.js` and rebuild. Each entry needs the GIS Cloud map id,
-which is the number at the end of its editor URL.
+To add, remove or reorder what appears on the Live maps page, edit
+`src/parts/maps-data.js` and rebuild. Each entry needs a `viewer` path and a
+`project` id matching an entry in `src/parts/projects-built.js`.
 
 ---
 
 ## Checking before you push
 
-Open `index.html` from your disk and click through it. Everything works from the
-filesystem except the GIS Cloud frames, which need the real site.
+Open `index.html` from your disk and click through it. The whole site works from
+the filesystem, framed maps included — the only thing that will not load is the
+basemap if you are offline, and the viewer says so on the page when that happens.
 
 Worth a look each time:
 

@@ -11,16 +11,17 @@ Live at **https://collincgis.github.io/gis-portfolio/**
 | `index.html` | Project gallery, including the **Live maps** page |
 | `practice.html` | Consulting practice site |
 | `maps/` | Figure images shown on the project pages |
-| `viewers/` | Three self-contained Leaflet viewers, one file each |
+| `viewers/` | Four self-contained Leaflet viewers, one file each |
 | `src/` | Page sources and the build script that assembles them |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 ## The embedded maps
 
-The **Live maps** page frames four maps hosted on GIS Cloud. A GIS Cloud map renders
-inside a frame only once it has been shared publicly from its Map Editor. Until then the
-frame stays empty and the direct link under each map is the way in. Nothing in this
-repository needs to change when those maps are shared.
+The **Live maps** page frames the four viewers in `viewers/`. They are served from
+this repository like everything else, so there is no map host, no account and no
+subscription behind them. Each viewer inlines Leaflet, its stylesheet and its GeoJSON
+into a single file and fetches nothing but OpenStreetMap tiles; if those are blocked
+it says so on the page and draws the data on its own.
 
 ## Updating the site
 

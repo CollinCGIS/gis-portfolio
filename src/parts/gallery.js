@@ -85,18 +85,17 @@ function mapFor(projectId){
   return null;
 }
 
-/* One embed block. The frame is lazy so four maps do not all load at once, and the
-   direct link sits beneath it because an unshared map renders nothing in a frame. */
+/* One embed block. Each viewer is a page in this repository, framed here and
+   openable on its own. The frame is lazy so four maps do not all load at once;
+   each one inlines its own copy of Leaflet and its data. */
 function embed(m, heading){
   return '<div class="mapembed">' +
     (heading ? '<h2>' + esc(heading) + '</h2>' : '') +
-    '<div class="frame"><iframe src="' + esc(window.MAPS_EMBED(m.id)) + '" loading="lazy" ' +
-      'title="' + esc(m.title) + ' on GIS Cloud" ' +
-      'referrerpolicy="no-referrer-when-downgrade"></iframe></div>' +
+    '<div class="frame"><iframe src="' + esc(window.MAPS_EMBED(m)) + '" loading="lazy" ' +
+      'title="' + esc(m.title) + ', interactive map"></iframe></div>' +
     '<p class="framenote">' + esc(m.reads) + ' ' +
-      '<a href="' + esc(window.MAPS_DIRECT(m.id)) + '" target="_blank" rel="noopener">' +
-      'Open the full map &rarr;</a> ' +
-      '<span class="dim">If the map is blank it has not been shared publicly yet.</span></p>' +
+      '<a href="' + esc(window.MAPS_DIRECT(m)) + '" target="_blank" rel="noopener">' +
+      'Open it full screen &rarr;</a></p>' +
     '</div>';
 }
 
