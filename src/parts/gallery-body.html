@@ -1,0 +1,45 @@
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#index">Project Gallery</a>
+    <nav class="nav" aria-label="Pages">
+      <a href="#index">All projects</a>
+      <a href="#maps">Live maps</a>
+      <a id="practice-link" href="#index">Consulting practice</a>
+    </nav>
+    <button class="tbtn" id="theme-btn" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="view" id="view-index">
+    <div class="gh">
+      <h1>Environmental GIS projects</h1>
+      <p class="lede">Analyses of heat, water, forest, habitat and energy landscapes, each built on public data from USGS, NOAA, EPA, the Forest Service and the Census Bureau. Every project states its goal, the data behind it, the method, and the limitation that matters.</p>
+      <p class="gnote">Each project carries a status. Nothing here is presented as finished until its figures are in place, and every page names the known limitation of its method rather than leaving it to the reader to find.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <ul class="cards" id="cards"></ul>
+  </section>
+
+  <section class="view" id="view-maps" hidden>
+    <div class="gh">
+      <a class="back" href="#index">&larr; All projects</a>
+      <h1>Live web maps</h1>
+      <p class="lede">Four screening studies published as interactive maps, each on a basemap at real
+        coordinates in its own State Plane zone. Pan, zoom, switch layers and click a feature for the
+        numbers behind it.</p>
+      <p class="gnote">Every site, every measurement and every result in these maps is synthetic. They
+        were generated to demonstrate the tools and they describe no real place, asset or contamination.
+        The coordinates are real so the data behaves like GIS data, not because the sites are.</p>
+    </div>
+    <div id="maplist"></div>
+  </section>
+
+  <section class="view" id="view-detail" hidden><div id="detail"></div></section>
+
+</main>
+
+<footer class="foot">
+  <p>Built on public data. Each project page cites its sources. Spatial reference choices follow US conventions &mdash; equal-area projections for area and zonal work, UTM or State Plane for local distance, and NAVD88 for elevation.</p>
+</footer>

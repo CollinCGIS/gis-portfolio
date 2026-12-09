@@ -1,0 +1,131 @@
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home"><span id="brand-name">Environmental GIS</span></a>
+    <nav class="nav" aria-label="Pages" id="nav">
+      <a href="#home">Home</a><a href="#services">Services</a><a href="#software">Software</a><a href="#methods">Methods</a><a href="#tools">Tools</a><a href="#about">About</a>
+    </nav>
+    <button class="tbtn" id="theme-btn" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="page" id="page-home">
+  <div class="hero">
+    <h1>Spatial analysis for environmental and ecological work.</h1>
+    <p class="lede">Remote sensing, lidar, habitat assessment, watershed analysis and siting studies &mdash; delivered as maps, datasets and workflows your team can actually use. <span id="years-line"></span></p>
+    <canvas class="band" id="band" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="tiles">
+    <a class="tile" href="#services"><span class="kicker">What I do</span><h3>Services</h3><p>Seven lines of work, from imagery classification and lidar through to data library organisation and repeatable screening workflows.</p><span class="go">See services &rarr;</span></a>
+    <a class="tile" href="#methods"><span class="kicker">How the methods behave</span><h3>Method demos</h3><p>Five interactive demonstrations. Change the inputs and watch the analysis respond, so you can see what a method does before commissioning one.</p><span class="go">Open demos &rarr;</span></a>
+    <a class="tile" href="#tools"><span class="kicker">Free to use</span><h3>GIS utilities</h3><p>Coordinate and UTM conversion, distance and bearing, spectral indices, Landsat scaling, GeoJSON validation. Runs in your browser; nothing is uploaded.</p><span class="go">Open tools &rarr;</span></a>
+    <a class="tile" id="gallery-tile" href="#methods"><span class="kicker">Selected work</span><h3>Project gallery</h3><p>Analyses with their goals, data sources, methods and limitations stated in full.</p><span class="go">View projects &rarr;</span></a>
+  </div>
+
+  <h2 class="sec-title">How I work</h2>
+  <div class="prin">
+    <div class="pr"><h3>The analysis has to be defensible</h3><p>A classification without an accuracy assessment is an opinion. Every raster product ships with the validation that supports it, and every model states the assumption that would break it.</p></div>
+    <div class="pr"><h3>Workflows, not one-offs</h3><p>Analyses rebuilt from scratch each time drift, and the drift surfaces when a client asks why two sites scored differently. Screening work gets documented and parameterised so it runs the same way on the fiftieth site as the first.</p></div>
+    <div class="pr"><h3>Findings, not figures</h3><p>Maps titled with the finding rather than the subject, legends written as copy rather than inherited from field names, and the number stated alongside the map. Deliverables land in the format the receiving team works in.</p></div>
+    <div class="pr"><h3>Limitations stated up front</h3><p>Sensor limits, point density floors, borrowed coefficients, survey bias. Naming these protects the client, and burying them is how a deliverable becomes a liability later.</p></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="page" id="page-services" hidden>
+  <div class="ph">
+    <h1>Services</h1>
+    <p>Project-based and hourly work, remote, for ecologists, designers, engineers and planning teams.</p>
+  </div>
+  <div class="svc" id="svc"></div>
+</section>
+
+<!-- METHODS -->
+<section class="page" id="page-methods" hidden>
+  <div class="ph">
+    <h1>Method demos</h1>
+    <p>Five interactive demonstrations of methods I use. Adjust the controls and the maps, statistics and charts respond. They run on synthetic data generated in your browser, so they show how each method behaves rather than describing any real place.</p>
+  </div>
+  <ul class="index" id="index"></ul>
+  <div id="sheets"></div>
+</section>
+
+<!-- TOOLS -->
+<section class="page" id="page-tools" hidden>
+  <div class="ph">
+    <h1>GIS utilities</h1>
+    <p>Small tools that run entirely in your browser. Nothing is uploaded or stored. The coordinate and distance results were checked against pyproj across fourteen test points in both hemispheres.</p>
+  </div>
+  <!--TOOLS_INNER-->
+</section>
+
+<!-- SOFTWARE -->
+<section class="page" id="page-software" hidden>
+  <div class="ph">
+    <h1>Software</h1>
+    <p>Two published toolkits. Each ships as both a QGIS plugin and an ArcGIS Pro toolbox over one tested Python core, so the same analysis runs on either platform and returns the same numbers.</p>
+  </div>
+
+  <h2 class="sec-title">GeoEng Toolkit</h2>
+  <p class="swlede">Engineering GIS tools for environmental, civil and geotechnical work. Five released tools, each with a QGIS Processing provider, an ArcGIS Pro Python toolbox, a worked demo project and an interactive web demo. MIT licensed.</p>
+  <div class="svc" id="geoeng"></div>
+
+  <h2 class="sec-title">Spatial and 3D Analyst Tools for QGIS</h2>
+  <p class="swlede">ArcGIS Pro&rsquo;s Spatial Analyst and 3D Analyst toolboxes rebuilt as QGIS Processing tools, keeping ArcGIS&rsquo;s tool names, parameter names, defaults, algorithms, NoData rules and output types &mdash; so a workflow written against one platform behaves the same on the other.</p>
+  <div class="satools" id="satools"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="page-about" hidden>
+  <div class="ph">
+    <h1>About</h1>
+  </div>
+  <div class="abt">
+    <div class="abt-main">
+      <p class="abt-lead" id="about-lead"></p>
+      <p>My background is in environmental studies rather than computer science, which means I came to GIS through the environmental work rather than the other way around. In practice that shows up as caring more about whether a result is defensible than whether the workflow was clever.</p>
+      <p>Most of my work to date has been for employers and is not mine to publish. The project gallery holds analyses built on public data specifically so the methods, inputs and limitations can be inspected end to end.</p>
+      <h2 class="sec-title">Software and platforms</h2>
+      <ul class="plain">
+        <li>ArcGIS Pro &mdash; spatial analysis, geoprocessing, cartography, ModelBuilder</li>
+        <li>QGIS</li>
+        <li>Python &mdash; pandas, geopandas, rasterio, scipy; ArcPy for automation</li>
+        <li>SQL and PostGIS</li>
+        <li>ArcGIS Online and Field Maps</li>
+      </ul>
+      <h2 class="sec-title">Public data I work with routinely</h2>
+      <ul class="plain cols">
+        <li>USGS 3DEP lidar and elevation</li>
+        <li>Landsat and Sentinel-2</li>
+        <li>NAIP aerial imagery</li>
+        <li>Annual NLCD land cover</li>
+        <li>LANDFIRE and MTBS</li>
+        <li>USFS LCMS and FIA</li>
+        <li>NHDPlus and the Water Quality Portal</li>
+        <li>National Wetlands Inventory</li>
+        <li>SSURGO soils</li>
+        <li>PAD-US protected areas</li>
+        <li>GBIF, iNaturalist and eBird</li>
+        <li>Census TIGER/Line and ACS</li>
+      </ul>
+    </div>
+    <aside class="abt-side">
+      <div class="contact">
+        <h2>Get in touch</h2>
+        <p>Available for project-based and hourly work.</p>
+        <dl id="contact-list"></dl>
+        <p class="fine">Prefer email for a first conversation. A short description of the question you are trying to answer is more useful to me than a scope document.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p id="foot-line"></p>
+  <p>The demos on this site run on synthetic data and are labelled as such throughout. They illustrate method behaviour and are not analyses of any real place.</p>
+</footer>

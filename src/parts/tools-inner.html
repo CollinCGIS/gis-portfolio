@@ -1,0 +1,133 @@
+<div class="ph">
+    <h1>GIS Tools</h1>
+    <p>Small utilities that run in your browser. Nothing is uploaded. Coordinate and distance results were checked against pyproj.</p>
+  </div>
+  <div class="chips" id="tool-jump" role="group" aria-label="Jump to a tool"></div>
+  <div class="tgrid">
+
+    <section class="tool" id="tool-coords">
+      <h3>Coordinate converter</h3>
+      <p class="desc">Latitude and longitude to UTM, Web Mercator and degrees-minutes-seconds, or UTM back to latitude and longitude. WGS84.</p>
+      <div class="field"><label for="co-mode">Input</label>
+        <select id="co-mode" class="in"><option value="ll">Latitude / longitude</option><option value="utm">UTM</option></select></div>
+      <div class="fields" id="co-ll">
+        <div class="field"><label for="co-lat">Latitude</label><input class="in" id="co-lat" type="text" inputmode="text" autocomplete="off" value="39.9526"></div>
+        <div class="field"><label for="co-lon">Longitude</label><input class="in" id="co-lon" type="text" inputmode="text" autocomplete="off" value="-75.1652"></div>
+      </div>
+      <div class="fields" id="co-utm" hidden>
+        <div class="field"><label for="co-zone">Zone (1 to 60)</label><input class="in" id="co-zone" type="text" inputmode="numeric" autocomplete="off"></div>
+        <div class="field"><label for="co-hem">Hemisphere</label><select id="co-hem" class="in"><option value="N">North</option><option value="S">South</option></select></div>
+        <div class="field"><label for="co-e">Easting (m)</label><input class="in" id="co-e" type="text" inputmode="decimal" autocomplete="off"></div>
+        <div class="field"><label for="co-n">Northing (m)</label><input class="in" id="co-n" type="text" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <p class="msg" id="co-msg" role="status"></p>
+      <dl class="res" id="co-res"></dl>
+      <p class="desc">Accepts 40.7128, 40°42'46"N or 40 42 46 N. Zones follow the standard 6° grid and ignore the Norway and Svalbard exceptions.</p>
+    </section>
+
+    <section class="tool" id="tool-distance">
+      <h3>Distance and bearing</h3>
+      <p class="desc">Great-circle distance, initial bearing and midpoint between two points.</p>
+      <div class="fields">
+        <div class="field"><label for="di-lat1">Start latitude</label><input class="in" id="di-lat1" type="text" autocomplete="off" value="39.9526"></div>
+        <div class="field"><label for="di-lon1">Start longitude</label><input class="in" id="di-lon1" type="text" autocomplete="off" value="-75.1652"></div>
+        <div class="field"><label for="di-lat2">End latitude</label><input class="in" id="di-lat2" type="text" autocomplete="off" value="40.4406"></div>
+        <div class="field"><label for="di-lon2">End longitude</label><input class="in" id="di-lon2" type="text" autocomplete="off" value="-79.9959"></div>
+      </div>
+      <p class="msg" id="di-msg" role="status"></p>
+      <dl class="res" id="di-res"></dl>
+      <p class="desc">Uses a sphere with a 6,371 km radius, which is within about 0.5% of ellipsoidal distance.</p>
+    </section>
+
+    <section class="tool" id="tool-index">
+      <h3>Spectral index calculator</h3>
+      <p class="desc">Enter surface reflectance values (0 to 1) for Landsat 8/9 bands.</p>
+      <div class="field"><label for="ix-kind">Index</label><select id="ix-kind" class="in"></select></div>
+      <div class="fields">
+        <div class="field"><label for="ix-a" id="ix-a-l">Band A</label><input class="in" id="ix-a" type="text" inputmode="decimal" autocomplete="off" value="0.38"></div>
+        <div class="field"><label for="ix-b" id="ix-b-l">Band B</label><input class="in" id="ix-b" type="text" inputmode="decimal" autocomplete="off" value="0.09"></div>
+      </div>
+      <p class="formula" id="ix-formula"></p>
+      <p class="msg" id="ix-msg" role="status"></p>
+      <dl class="res" id="ix-res"></dl>
+    </section>
+
+    <section class="tool" id="tool-landsat">
+      <h3>Landsat Collection 2 scaling</h3>
+      <p class="desc">Convert a raw Level 2 pixel value (DN) to reflectance or surface temperature.</p>
+      <div class="fields">
+        <div class="field"><label for="ls-kind">Band type</label><select id="ls-kind" class="in"><option value="st">Surface temp (ST_B10)</option><option value="sr">Reflectance (SR_B1-B7)</option></select></div>
+        <div class="field"><label for="ls-dn">Pixel value (DN)</label><input class="in" id="ls-dn" type="text" inputmode="numeric" autocomplete="off" value="44000"></div>
+      </div>
+      <p class="formula" id="ls-formula"></p>
+      <p class="msg" id="ls-msg" role="status"></p>
+      <dl class="res" id="ls-res"></dl>
+    </section>
+
+    <section class="tool" id="tool-scale">
+      <h3>Map scale</h3>
+      <p class="desc">Work out ground distance from a printed scale, or the scale from a measured distance.</p>
+      <div class="fields three">
+        <div class="field"><label for="sc-den">Scale 1 :</label><input class="in" id="sc-den" type="text" inputmode="numeric" autocomplete="off" value="24000"></div>
+        <div class="field"><label for="sc-cm">Map distance (cm)</label><input class="in" id="sc-cm" type="text" inputmode="decimal" autocomplete="off" value="5"></div>
+        <div class="field"><label for="sc-dpi">Screen or print dpi</label><input class="in" id="sc-dpi" type="text" inputmode="numeric" autocomplete="off" value="96"></div>
+      </div>
+      <p class="msg" id="sc-msg" role="status"></p>
+      <dl class="res" id="sc-res"></dl>
+      <div class="fields">
+        <div class="field"><label for="sc-g">Ground distance (m)</label><input class="in" id="sc-g" type="text" inputmode="decimal" autocomplete="off" value="1200"></div>
+        <div class="field"><label for="sc-m">Measured on map (cm)</label><input class="in" id="sc-m" type="text" inputmode="decimal" autocomplete="off" value="5"></div>
+      </div>
+      <dl class="res" id="sc-res2"></dl>
+    </section>
+
+    <section class="tool" id="tool-slope">
+      <h3>Slope units</h3>
+      <p class="desc">Convert between degrees, percent grade and rise-to-run.</p>
+      <div class="fields">
+        <div class="field"><label for="sl-kind">Enter slope as</label><select id="sl-kind" class="in"><option value="deg">Degrees</option><option value="pct">Percent grade</option></select></div>
+        <div class="field"><label for="sl-v">Value</label><input class="in" id="sl-v" type="text" inputmode="decimal" autocomplete="off" value="25"></div>
+      </div>
+      <p class="msg" id="sl-msg" role="status"></p>
+      <dl class="res" id="sl-res"></dl>
+    </section>
+
+    <section class="tool wide" id="tool-geojson">
+      <h3>GeoJSON inspector</h3>
+      <p class="desc">Paste GeoJSON or open a file. It checks the structure, counts features and vertices, measures area and length, and draws a preview.</p>
+      <div class="gj">
+        <div class="gj-side">
+          <div class="field"><label for="gj-text">GeoJSON</label><textarea class="in" id="gj-text" spellcheck="false" autocomplete="off"></textarea></div>
+          <div class="btns">
+            <button class="btn" id="gj-run" type="button">Inspect</button>
+            <button class="btn ghost" id="gj-sample" type="button">Load sample</button>
+            <button class="btn ghost" id="gj-clear" type="button">Clear</button>
+          </div>
+          <div class="field"><label for="gj-file">Or open a .geojson or .json file</label><input class="in" id="gj-file" type="file" accept=".geojson,.json,application/geo+json,application/json"></div>
+        </div>
+        <div class="gj-side">
+          <div><span class="pill" id="gj-pill">Waiting for input</span></div>
+          <p class="msg" id="gj-msg" role="status"></p>
+          <dl class="res" id="gj-res"></dl>
+          <div id="gj-prev"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool wide" id="tool-crs">
+      <h3>Coordinate reference systems</h3>
+      <p class="desc">The ones that come up most in US environmental work.</p>
+      <div class="tablewrap"><table class="t">
+        <thead><tr><th>EPSG</th><th>Name</th><th>Type</th><th>Use it for</th></tr></thead>
+        <tbody>
+          <tr><td>4326</td><td>WGS 84</td><td>Geographic, degrees</td><td>GPS points, GeoJSON, exchanging data. Not for measuring distance or area.</td></tr>
+          <tr><td>4269</td><td>NAD83</td><td>Geographic, degrees</td><td>Many US federal datasets, including Census boundaries.</td></tr>
+          <tr><td>3857</td><td>WGS 84 / Pseudo-Mercator</td><td>Projected, metres</td><td>Web map tiles. It stretches areas away from the equator, so do not measure with it.</td></tr>
+          <tr><td>5070</td><td>NAD83 / Conus Albers</td><td>Projected, metres, equal-area</td><td>Area and zonal statistics across the lower 48 states.</td></tr>
+          <tr><td>326zz / 327zz</td><td>WGS 84 / UTM zone zz N or S</td><td>Projected, metres</td><td>Distance work inside one 6° zone. Landsat scenes are delivered in UTM.</td></tr>
+          <tr><td>269zz</td><td>NAD83 / UTM zone zz N</td><td>Projected, metres</td><td>US local analysis, zones 1N to 23N.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+  </div>
