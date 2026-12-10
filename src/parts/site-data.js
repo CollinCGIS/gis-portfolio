@@ -2,7 +2,11 @@
 
    Replace every [bracketed] value with your own — bracketed text renders
    highlighted on the page, so anything you miss is obvious rather than silent.
-   Edit, then run `python src/build.py` and commit. */
+
+   Edit and commit; the site rebuilds itself. Changing any file in src/ starts
+   the "Build site" action, which reassembles index.html and practice.html and
+   commits them about a minute later. Running `python src/build.py` yourself
+   still works and does exactly the same thing. */
 window.SITE_DATA = {
   name:     '[Your Name]',
   role:     'Environmental GIS Analyst',

@@ -1,0 +1,52 @@
+# Rebuild the site whenever a source file changes.
+#
+# This exists so the pages can be edited from a browser. Editing anything in
+# src/ has no effect on the site until `python src/build.py` reassembles
+# index.html and practice.html, and running that by hand means a clone, Python
+# and a terminal. Instead it runs here and commits the result, so the whole loop
+# is: edit a file on github.com, commit, wait a minute.
+#
+# It only watches src/, and it only ever writes the two built pages, so its own
+# commit cannot set it off again.
+name: Build site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:        # the "Run workflow" button, to rebuild on demand
+
+permissions:
+  contents: write
+
+concurrency:                # a flurry of edits settles into one build
+  group: build-site
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build the pages
+        run: python src/build.py
+
+      - name: Commit the result if it changed
+        run: |
+          if git diff --quiet -- index.html practice.html; then
+            echo "Pages are already up to date; nothing to commit."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html practice.html
+          git commit -m "Rebuild pages from src (after ${GITHUB_SHA:0:7})"
+          git push
+          echo "Pages rebuilt and pushed."
