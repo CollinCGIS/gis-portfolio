@@ -3,58 +3,152 @@
 The loop is always the same:
 
 ```
-edit something  →  (rebuild, if it was a page source)  →  commit  →  push  →  live in ~1 minute
+edit something  →  commit  →  live in ~1 to 2 minutes
 ```
 
-GitHub Pages redeploys on every push to `main`. There is no build server and no
-deploy step to trigger — pushing *is* deploying.
+GitHub Pages redeploys on every push to `main`, and the **Build site** action
+rebuilds the pages whenever anything in `src/` changes, so there is no deploy
+step to trigger and nothing to run yourself. Committing *is* publishing.
+
+---
+
+## Editing from a browser, with nothing installed
+
+This is the quickest way to change wording, colours or type. No clone, no
+Python, no terminal.
+
+1. Go to the repository on github.com and **press the full stop key** (`.`).
+   The whole repository opens in a VS Code editor in your browser. (The long
+   way round, if you prefer: change `github.com` to `github.dev` in the address
+   bar.)
+2. Open the file you want from the file tree on the left — see the table below
+   for which one.
+3. Edit it. It saves as you type.
+4. Click the **source control** icon on the left bar (the branching arrows, with
+   a badge showing how many files you changed), type a short message saying what
+   you did, and click the **✓ Commit & Push** button.
+
+About a minute later the **Build site** action reassembles `index.html` and
+`practice.html` and commits them; Pages redeploys a few seconds after that.
+Watch it under the **Actions** tab if you want to see it happen. If the action
+fails, the site is left exactly as it was — a broken edit cannot take the site
+down, it just does not get published.
+
+For a single small change you can skip the editor entirely: open the file on
+github.com, click the **pencil** icon, edit, and use **Commit changes** at the
+bottom.
+
+**Never edit `index.html` or `practice.html`.** They are built from `src/` and
+the next build overwrites them. Everything you want to change is in `src/`.
 
 ---
 
 ## What lives where
 
-| You want to change | Edit | Rebuild? |
-| --- | --- | --- |
-| Project text, titles, methods, caveats | `src/parts/projects-built.js`, `src/parts/projects.js` | yes |
-| Your name, email, location | `src/parts/site-data.js` | yes |
-| Which maps appear on the Live maps page, and their blurbs | `src/parts/maps-data.js` | yes |
-| Colours, type, spacing, layout | `src/parts/*.css` | yes |
-| Page structure and wording outside the project data | `src/parts/*-body.html` | yes |
-| A figure on a project page | the PNG in `maps/<project>/` | no |
-| An interactive map: its styling, data or layers | the HTML in `viewers/` | no |
+| You want to change | Edit |
+| --- | --- |
+| Your name, email, phone, location | `src/parts/site-data.js` |
+| The big heading and intro on each page | `src/parts/gallery-body.html` |
+| Colours, fonts, the light and dark themes | `src/parts/style.css` |
+| Heading sizes, spacing, card and page layout | `src/parts/gallery.css` |
+| The consulting page's own styling | `src/parts/consult.css` |
+| Project text, titles, methods, caveats | `src/parts/projects-built.js` |
+| Which maps appear on the Live maps page, and their blurbs | `src/parts/maps-data.js` |
+| The browser tab titles | `src/build.py` |
+| A figure on a project page | the PNG in `maps/<project>/` |
+| An interactive map: its styling, data or layers | the HTML in `viewers/` |
 
-"Rebuild" means `python src/build.py`. It reads `src/parts/` and writes
-`index.html` and `practice.html` at the repository root. Those two files are
-generated: never edit them directly, because the next build overwrites them.
+Everything under `src/` is rebuilt automatically on commit. The last two are
+served as they are, so they need no build at all.
+
+### The headings
+
+The page headings and the paragraph under each are plain HTML in
+`src/parts/gallery-body.html`:
+
+```html
+<a class="brand" href="#index">Project Gallery</a>      <!-- top-left, every page -->
+<h1>Environmental GIS projects</h1>                     <!-- the gallery -->
+<p class="lede">Analyses of heat, water, forest …</p>   <!-- the paragraph under it -->
+<h1>Live web maps</h1>                                  <!-- the maps page -->
+```
+
+Search the file for the words you can see on the page and change them in place.
+
+### The colours and fonts
+
+Everything visual comes from a short list of custom properties at the top of
+`src/parts/style.css`. Change one value and it updates everywhere it is used —
+the links, the buttons, the legend swatches, the focus outlines:
+
+```css
+:root{
+  --bg:#eef2f0;        /* page background      */
+  --surface:#f9fbfa;   /* cards, panels        */
+  --ink:#0e1d1a;       /* body text            */
+  --ink-2:#4a5b57;     /* secondary text       */
+  --line:#cdd8d4;      /* rules and borders    */
+  --accent:#0b6b5c;    /* links, active states */
+  --font-display:"Bricolage Grotesque", …     /* headings */
+  --font-body:"IBM Plex Sans", …              /* body     */
+  --font-mono:"IBM Plex Mono", …              /* labels   */
+}
+```
+
+There are **three** blocks to keep in step: the `:root{…}` light theme, the
+`@media (prefers-color-scheme: dark)` block, and the `:root[data-theme="dark"]`
+block below it. The last two hold the same dark values — one for people whose
+system is set to dark, one for the Theme button on the page. Change a colour in
+only one and the site will look right until someone switches theme.
+
+Heading *sizes* are in `src/parts/gallery.css`:
+
+```css
+.gh h1{font-size:clamp(2rem,5.5vw,3.1rem)}   /* min, preferred, max */
+```
+
+The three values are the smallest size, the size it wants at the current window
+width, and the largest. Raising the last number makes the heading bigger on a
+wide screen without affecting phones.
 
 ---
 
-## Setting up, once
+## Working on your own machine instead
 
-You need [Git](https://git-scm.com/download/win) and Python 3. If you would
-rather not use a terminal, [GitHub Desktop](https://desktop.github.com/) handles
-the clone, commit and push with buttons; you still run the build command, or skip
-it entirely when you are only swapping figures.
+Worth it when you want to *see* a change before anyone else can — a colour, a
+layout, anything you will want to try three or four times. Editing in the
+browser means a commit per attempt; editing locally means saving and pressing
+refresh.
+
+You need [Git](https://git-scm.com/download/win) and Python 3.
+[GitHub Desktop](https://desktop.github.com/) handles the clone, commit and push
+with buttons if you would rather not use a terminal.
 
 ```bat
 git clone https://github.com/CollinCGIS/gis-portfolio
 cd gis-portfolio
 ```
 
-## The loop, in full
+### The loop, in full
 
 ```bat
 git pull                      :: always first — see the warning below
-python src\build.py           :: only if you changed something in src\parts\
+:: edit something under src\parts\
+python src\build.py           :: only to preview locally; the action does this on commit
 start index.html              :: look at it before you ship it
 git add -A
 git commit -m "What you changed"
 git push
 ```
 
-> **Always `git pull` first.** Claude pushes to this repository too. Starting from
-> a stale copy means either a rejected push or, worse, a commit that reverts
-> changes you did not know were there. One `git pull` avoids both.
+Building locally is optional. It is how you see the change before pushing — the
+**Build site** action does exactly the same thing after you commit, and a build
+you ran yourself just means the action finds nothing left to do.
+
+> **Always `git pull` first.** The build action commits to this repository, and
+> so does Claude. Starting from a stale copy means either a rejected push or,
+> worse, a commit that reverts changes you did not know were there. One
+> `git pull` avoids both.
 
 ---
 
@@ -173,13 +267,28 @@ F12, read the first red line in the Console, and it names the file and line.
 
 ## If something goes wrong
 
-Every push is a commit, so nothing is lost. To put the site back exactly as it
-was before your last change:
+Every change is a commit, so nothing is lost.
+
+**From the browser.** Open the repository on github.com, click **Commits**, find
+the one you want to undo, open it, and use the **Revert** button. GitHub makes a
+new commit putting things back and the site rebuilds itself.
+
+**From a clone:**
 
 ```bat
 git revert HEAD
 git push
 ```
 
-That makes a new commit undoing the previous one, which is safer than rewriting
-history on a branch GitHub Pages is serving.
+Either way it is a new commit undoing the previous one, which is safer than
+rewriting history on a branch GitHub Pages is serving.
+
+**If the page looks unchanged**, check the **Actions** tab. A red cross on
+"Build site" means the build failed and the old pages are still live — click
+into the run and the log says which file and line. A green tick means it
+published, so try a hard refresh (`Ctrl`+`F5`); browsers cache these pages hard.
+
+**If a page comes up blank**, it is almost always a JavaScript syntax error in a
+file you edited — a missing comma, or an apostrophe inside a `'…'` string that
+needs to be written `\'`. Press `F12` and read the first red line in the
+Console; it names the file and the line.
